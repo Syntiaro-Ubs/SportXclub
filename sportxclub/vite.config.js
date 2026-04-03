@@ -1,0 +1,39 @@
+import { defineConfig } from 'vite'
+import path from 'path'
+import { fileURLToPath } from 'url'
+import tailwindcss from '@tailwindcss/vite'
+import react from '@vitejs/plugin-react'
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+
+function normalizeBase(value) {
+  if (!value) return '/'
+  if (!value.startsWith('/')) return '/'
+  return value.endsWith('/') ? value : `${value}/`
+}
+
+const githubRepoName = process.env.GITHUB_REPOSITORY
+  ? process.env.GITHUB_REPOSITORY.split('/')[1]
+  : null
+
+const base = normalizeBase(process.env.VITE_BASE || (githubRepoName ? `/${githubRepoName}/` : '/'))
+
+export default defineConfig({
+  base,
+  plugins: [
+    // The React and Tailwind plugins are both required for Make, even if
+    // Tailwind is not being actively used – do not remove them
+    react(),
+    tailwindcss(),
+  ],
+  resolve: {
+    alias: {
+      // Alias @ to the src directory
+      '@': path.resolve(__dirname, './src'),
+    },
+  },
+
+  // File types to support raw imports. Never add .css, .jsx, or .js files to this.
+  assetsInclude: ['**/*.svg', '**/*.csv', '**/*.mov', '**/*.mp4'],
+})

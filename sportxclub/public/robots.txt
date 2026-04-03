@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Tip: set SITE_URL (or VITE_SITE_URL) to generate a correct sitemap.xml
